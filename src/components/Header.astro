@@ -4,7 +4,7 @@ import { href, locales, localeMeta, switchLocalePath, useT, type Locale } from "
 const { lang } = Astro.props as { lang: Locale };
 const t = useT(lang);
 const home = href(lang);
-const links = [["#shop", t.nav_shop], ["#builder", t.nav_builder], ["#route", t.nav_ship], ["#about", t.nav_about]];
+const links = [["#shop", t.nav_shop], ["#builder", t.nav_builder], ["#about", t.nav_about]];
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
   <div class="wrap flex h-17 items-center gap-2 sm:gap-4">

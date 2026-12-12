@@ -21,12 +21,10 @@
   --animate-marquee: marquee 32s linear infinite;
   --animate-steam: steam 3s ease-in-out infinite;
   --animate-blink: blink 1.4s infinite;
-  --animate-drive: drive 8s linear infinite;
   --animate-pop: pop .35s;
   @keyframes marquee { to { transform: translateX(-50%); } }
   @keyframes steam { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-30px); } }
   @keyframes blink { 50% { opacity: .3; } }
-  @keyframes drive { from { left: 10%; } to { left: 85%; } }
   @keyframes pop { 50% { transform: scale(1.5); } }
 }
 

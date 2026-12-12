@@ -62,26 +62,6 @@ const marq = [...t.marq, ...t.marq];
     <div class="wrap"><HotPotBuilder client:visible lang={lang} /></div>
   </section>
 
-  <!-- ROUTE -->
-  <section id="route" class="scroll-mt-20 bg-paper2 py-19">
-    <div class="wrap">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
-        <div><div class="eyebrow">{t.rt_eye}</div><h2 class="text-[clamp(30px,4vw,46px)] font-extrabold">{t.rt_h}</h2></div>
-        <p class="max-w-md text-muted">{t.rt_p}</p>
-      </div>
-      <ol class="relative grid grid-cols-2 gap-y-8 md:grid-cols-4">
-        <span aria-hidden class="absolute inset-x-[12%] top-[38px] hidden border-t-[3px] border-dashed border-red/50 md:block"></span>
-        <span aria-hidden class="absolute top-[18px] z-10 hidden animate-drive text-3xl md:block">🚚</span>
-        {t.route.map(([ic, h, p]) => (
-          <li class="relative text-center">
-            <div class="relative z-[1] mx-auto mb-3.5 grid size-19 place-items-center rounded-full border-[3px] border-red bg-white text-[32px]">{ic}</div>
-            <h3 class="text-lg font-bold">{h}</h3><p class="text-sm text-muted">{p}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- ABOUT -->
   <section id="about" class="scroll-mt-20 py-19">
     <div class="wrap grid items-center gap-11 md:grid-cols-[.9fr_1.1fr]">
