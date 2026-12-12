@@ -150,7 +150,7 @@ export const SHIPPING_COST = { locker: 14.99, courier: 19.99 } as const;
 
 // Titles exactly as published on YouTube (not translated).
 export const videos = [
-  { id: "aPE7iVz3W9U", title: "Chiński kociołek z polskich składników?!" },
+  { id: "aPE7iVz3W9U", title: "Chiński kociołek - zrób go w swoim domu!" },
   { id: "zkORhRp7GVc", title: "TEST CHIŃSKICH RESTAURACJI W KRAKOWIE" },
-  { id: "4GmLsQwqZ5A", title: "Chinka ocenia chińskie jedzenie w Poznaniu" },
+  { id: "Df7_iXdV9w4", title: "W Poznaniu chyba źle nas zrozumieli" },
 ];
