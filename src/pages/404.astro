@@ -1,0 +1,12 @@
+---
+import Base from "@/layouts/Base.astro";
+import { href, useT } from "@/i18n";
+const t = useT("pl");
+---
+<Base lang="pl" title="404">
+  <div class="wrap py-28 text-center">
+    <div class="font-zh text-[120px] font-black text-red">404</div>
+    <h1 class="mb-6 text-3xl font-extrabold">{t.nf_h}</h1>
+    <a href={href("pl")} class="btn-red">{t.nf_b}</a>
+  </div>
+</Base>

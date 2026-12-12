@@ -1,0 +1,49 @@
+---
+import Base from "@/layouts/Base.astro";
+import Chili from "@/components/Chili";
+import ProductCard from "@/components/ProductCard";
+import AddToCart from "@/components/islands/AddToCart";
+import { products, productById, type Product } from "@/data/products";
+import { href, locales, money, useT, type Locale } from "@/i18n";
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => products.map((p) => ({ params: { lang, id: p.id }, props: { p } })));
+}
+const { p } = Astro.props as { p: Product };
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const related = p.related.map(productById).filter(Boolean) as Product[];
+---
+<Base lang={lang} title={p.name[lang]} description={p.desc[lang]}>
+  <div class="wrap py-10">
+    <a href={href(lang) + "#shop"} class="text-sm font-semibold text-muted hover:text-red">{t.back}</a>
+    <div class="mt-6 grid gap-10 md:grid-cols-2">
+      <div class="relative grid aspect-square place-items-center overflow-hidden rounded-[28px] text-[160px]" style={`background:${p.bg}`}>
+        {p.emoji}
+        <span class="absolute bottom-5 right-6 font-zh text-4xl font-black opacity-50">{p.zh}</span>
+        {p.tag && <span class:list={["absolute left-5 top-5 rounded-full px-3 py-1.5 text-xs font-bold", p.tag === "hot" ? "bg-red text-white" : "bg-gold text-ink"]}>{p.tag === "hot" ? "🔥 HIT" : "★ TOP"}</span>}
+      </div>
+      <div class="flex flex-col gap-4 self-center">
+        <div class="eyebrow !mb-0">{t[`cat_${p.cat}`]}</div>
+        <h1 class="text-[clamp(32px,4.5vw,52px)] font-extrabold">{p.name[lang]}</h1>
+        {lang !== "zh" && <div class="font-zh text-2xl text-red">{p.zh}</div>}
+        <p class="text-lg text-[#4a3a30]">{p.desc[lang]}</p>
+        <dl class="grid grid-cols-2 gap-3 text-sm">
+          <div class="rounded-xl bg-white p-3"><dt class="text-muted">{t.origin}</dt><dd class="font-semibold">{p.origin}</dd></div>
+          <div class="rounded-xl bg-white p-3"><dt class="text-muted">{p.cat === "tool" ? t.score : t.heat}</dt><dd>{p.cat === "tool" ? <b>{p.score}/10</b> : <Chili heat={p.heat} />}</dd></div>
+        </dl>
+        <span class="score">✓ {t.score} {p.score}/10</span>
+        <div class="rounded-xl border border-dashed border-red bg-white px-4 py-3"><b class="text-red">{t.tipH}</b> {p.tip[lang]}</div>
+        <div class="flex items-center justify-between gap-4 pt-2">
+          <span class="font-display text-4xl font-extrabold">{money(lang, p.price)}</span>
+          <AddToCart client:load id={p.id} lang={lang} />
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mb-6 mt-20 text-3xl font-extrabold">{t.related}</h2>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5">
+      {related.map((r) => <ProductCard client:visible p={r} lang={lang} />)}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/inter";
+@import "@fontsource/noto-serif-sc/600.css";
+@import "@fontsource/noto-serif-sc/900.css";
+
+@theme {
+  --color-red: #c8201e;
+  --color-red-dk: #8f1412;
+  --color-gold: #f2b632;
+  --color-gold-dk: #b9831a;
+  --color-ink: #1d1210;
+  --color-paper: #fbf4e8;
+  --color-paper2: #f3e6cf;
+  --color-jade: #1f6f5c;
+  --color-muted: #7a6a5e;
+  --color-line: #e4d3b6;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", sans-serif;
+  --font-zh: "Noto Serif SC", serif;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-steam: steam 3s ease-in-out infinite;
+  --animate-blink: blink 1.4s infinite;
+  --animate-drive: drive 8s linear infinite;
+  --animate-pop: pop .35s;
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-30px); } }
+  @keyframes blink { 50% { opacity: .3; } }
+  @keyframes drive { from { left: 10%; } to { left: 85%; } }
+  @keyframes pop { 50% { transform: scale(1.5); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; line-height: 1.05; }
+  :lang(zh-CN) h1, :lang(zh-CN) h2 { letter-spacing: 0; line-height: 1.2; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-gold); }
+}
+
+@utility wrap { @apply mx-auto max-w-[1180px] px-5; }
+@utility eyebrow { @apply mb-2 text-[13px] font-bold uppercase tracking-[.12em] text-red; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-base font-bold transition active:translate-y-0.5; }
+@utility btn-gold { @apply btn bg-gold text-ink shadow-[0_4px_0_var(--color-gold-dk)]; }
+@utility btn-red { @apply btn bg-red text-white shadow-[0_3px_0_var(--color-red-dk)]; }
+@utility btn-dark { @apply btn bg-ink text-white; }
+@utility btn-ghost { @apply btn border-2 border-white/70 text-white; }
+@utility chip { @apply rounded-full border-[1.5px] border-line bg-white px-4 py-2 text-sm font-semibold transition hover:border-ink; }
+.chip[aria-pressed="true"] { @apply border-ink bg-ink text-white; }
+@utility field { @apply w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 outline-none transition focus:border-red; }
+@utility score { @apply inline-flex w-max items-center gap-1.5 rounded-full bg-[#e5f2ed] px-2 py-0.5 text-xs font-bold text-jade; }

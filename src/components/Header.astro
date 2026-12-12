@@ -1,0 +1,28 @@
+---
+import CartButton from "@/components/islands/CartButton";
+import { href, locales, localeMeta, switchLocalePath, useT, type Locale } from "@/i18n";
+const { lang } = Astro.props as { lang: Locale };
+const t = useT(lang);
+const home = href(lang);
+const links = [["#shop", t.nav_shop], ["#builder", t.nav_builder], ["#route", t.nav_ship], ["#about", t.nav_about]];
+---
+<header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+  <div class="wrap flex h-17 items-center gap-2 sm:gap-4">
+    <a href={home} class="flex items-center gap-2.5 font-display text-xl font-extrabold">
+      <span class="grid size-10 -rotate-4 place-items-center rounded-[10px] bg-red font-zh text-[22px] font-black text-white shadow-[2px_3px_0_var(--color-ink)]">锅</span>
+      <span class="hidden leading-tight min-[480px]:inline">Kociołek Gustawa<small class="hidden font-sans text-[11px] font-medium uppercase tracking-[.08em] text-muted sm:block">{t.tagline}</small></span>
+    </a>
+    <nav class="ml-6 hidden gap-6 text-[15px] font-medium lg:flex">
+      {links.map(([h, label]) => <a href={home + h} class="opacity-80 transition hover:text-red hover:opacity-100">{label}</a>)}
+    </nav>
+    <div class="flex-1"></div>
+    <nav class="flex rounded-full border border-line bg-paper2 p-[3px]" aria-label="Language">
+      {locales.map((l) => (
+        <a href={switchLocalePath(Astro.url.pathname, l)} hreflang={localeMeta[l].htmlLang}
+          class:list={["whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition", l === lang ? "bg-ink text-white" : "text-muted hover:text-ink"]}
+          aria-current={l === lang ? "true" : undefined}>{localeMeta[l].label}</a>
+      ))}
+    </nav>
+    <CartButton client:load lang={lang} />
+  </div>
+</header>
