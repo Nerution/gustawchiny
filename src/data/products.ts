@@ -148,8 +148,9 @@ export const productById = (id: string) => products.find((p) => p.id === id);
 export const FREE_SHIPPING = 249;
 export const SHIPPING_COST = { locker: 14.99, courier: 19.99 } as const;
 
+// Titles exactly as published on YouTube (not translated).
 export const videos = [
-  { id: "aPE7iVz3W9U", title: { pl: "Chiński kociołek z polskich składników?!", en: "Chinese hot pot from Polish ingredients?!", zh: "用波兰食材做中国火锅？！" } },
-  { id: "zkORhRp7GVc", title: { pl: "Test chińskich restauracji w Krakowie", en: "Testing Chinese restaurants in Kraków", zh: "测评克拉科夫中餐厅" } },
-  { id: "4GmLsQwqZ5A", title: { pl: "Chinka ocenia chińskie jedzenie w Poznaniu", en: "A Chinese woman rates Chinese food in Poznań", zh: "中国女孩测评波兹南中餐" } },
-] satisfies { id: string; title: L10n }[];
+  { id: "aPE7iVz3W9U", title: "Chiński kociołek z polskich składników?!" },
+  { id: "zkORhRp7GVc", title: "TEST CHIŃSKICH RESTAURACJI W KRAKOWIE" },
+  { id: "4GmLsQwqZ5A", title: "Chinka ocenia chińskie jedzenie w Poznaniu" },
+];
