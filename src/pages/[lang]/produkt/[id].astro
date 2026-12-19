@@ -3,6 +3,7 @@ import Base from "@/layouts/Base.astro";
 import Chili from "@/components/Chili";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/islands/AddToCart";
+import { tagBadge } from "@/components/tag";
 import { products, productById, type Product } from "@/data/products";
 import { href, locales, money, useT, type Locale } from "@/i18n";
 
@@ -21,7 +22,7 @@ const related = p.related.map(productById).filter(Boolean) as Product[];
       <div class="relative grid aspect-square place-items-center overflow-hidden rounded-[28px] text-[160px]" style={`background:${p.bg}`}>
         {p.emoji}
         <span class="absolute bottom-5 right-6 font-zh text-4xl font-black opacity-50">{p.zh}</span>
-        {p.tag && <span class:list={["absolute left-5 top-5 rounded-full px-3 py-1.5 text-xs font-bold", p.tag === "hot" ? "bg-red text-white" : "bg-gold text-ink"]}>{p.tag === "hot" ? "🔥 HIT" : "★ TOP"}</span>}
+        {p.tag && <span class:list={["absolute left-5 top-5 rounded-full px-3 py-1.5 text-xs font-bold", tagBadge(p.tag, t).cls]}>{tagBadge(p.tag, t).label}</span>}
       </div>
       <div class="flex flex-col gap-4 self-center">
         <div class="eyebrow !mb-0">{t[`cat_${p.cat}`]}</div>

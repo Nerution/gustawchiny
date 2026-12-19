@@ -11,7 +11,7 @@ export interface Product {
   heat: number; // 0–5, Gustaw's chili scale
   price: number; // PLN
   score: number; // Gustaw score /10
-  tag?: "hot" | "top";
+  tag?: "hot" | "top" | "new";
   origin: string;
   name: L10n;
   sub: L10n;
@@ -21,6 +21,39 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  // ── New after the "BIANG BIANG" episode ──
+  {
+    id: "olej-biang-biang", cat: "base", emoji: "🌶️", bg: "#f7cdbf", zh: "古斯塔夫油泼辣子", heat: 3, price: 32.9, score: 9.9, tag: "new", origin: "西安 Xi'an → Wrocław",
+    name: { pl: "Olej chili do biang biang od Gustawa", en: "Gustaw's biang biang chili oil", zh: "古斯塔夫的油泼辣子" },
+    sub: { pl: "Przepis z odcinka · 250 ml", en: "Recipe from the episode · 250 ml", zh: "视频同款配方 · 250毫升" },
+    desc: { pl: "Gorący olej wylany na chili, czosnek i pieprz syczuański, dokładnie tak jak w odcinku o biang biang. Polewasz makaron i gotowe.", en: "Hot oil poured over chili, garlic and Sichuan pepper, exactly like in the biang biang episode. Pour it over the noodles and you're done.", zh: "热油泼在辣椒、蒜和花椒上，和视频里做法一模一样。浇在面上就能吃。" },
+    tip: { pl: "Szeroki makaron, łyżka oleju, łyżka octu. Tyle wystarczy, żeby poczuć Xi'an we własnej kuchni.", en: "Wide noodles, a spoon of oil, a spoon of vinegar. That's all it takes to taste Xi'an in your own kitchen.", zh: "宽面、一勺油泼辣子、一勺醋，在家就能吃出西安味。" },
+    related: ["ocet-shanxi", "przyprawy-biang-biang", "zestaw-biang-biang"],
+  },
+  {
+    id: "ocet-shanxi", cat: "base", emoji: "🍶", bg: "#e3d3c4", zh: "山西老陈醋", heat: 0, price: 21.9, score: 9.4, tag: "new", origin: "山西 Shanxi",
+    name: { pl: "Czarny ocet z Shanxi", en: "Shanxi aged black vinegar", zh: "山西老陈醋" },
+    sub: { pl: "Leżakowany 5 lat · 420 ml", en: "Aged 5 years · 420 ml", zh: "五年陈酿 · 420毫升" },
+    desc: { pl: "Bez niego biang biang to nie biang biang. Łagodnie kwaśny, lekko słodki, z głębokim, słodowym smakiem.", en: "Biang biang isn't biang biang without it. Gently sour, slightly sweet, with a deep malty flavour.", zh: "没有它，油泼面就不完整。酸中带甜，醇厚绵长。" },
+    tip: { pl: "Spróbuj też do pierogów zamiast sosu sojowego. Serio.", en: "Try it with pierogi instead of soy sauce. Seriously.", zh: "配波兰饺子代替酱油，试试看。" },
+    related: ["olej-biang-biang", "przyprawy-biang-biang", "olej-chili"],
+  },
+  {
+    id: "przyprawy-biang-biang", cat: "spice", emoji: "🧂", bg: "#f2d6c2", zh: "油泼面调料包", heat: 3, price: 18.9, score: 9.3, tag: "new", origin: "陕西 Shaanxi",
+    name: { pl: "Mieszanka przypraw do biang biang", en: "Biang biang spice mix", zh: "油泼面调料" },
+    sub: { pl: "Chili, pieprz syczuański, kmin, sezam · 80 g", en: "Chili, Sichuan pepper, cumin, sesame · 80 g", zh: "辣椒面、花椒、孜然、芝麻 · 80克" },
+    desc: { pl: "Wszystkie suche przyprawy z odcinka w jednej torebce. Sypiesz na makaron, zalewasz gorącym olejem i słuchasz, jak skwierczy.", en: "All the dry spices from the episode in one bag. Sprinkle over the noodles, pour on hot oil and listen to it sizzle.", zh: "视频里用到的干料一包搞定。撒在面上，泼上热油，听它“滋啦”一声。" },
+    tip: { pl: "Olej musi dymić. Jak nie skwierczy, to nie jest biang biang.", en: "The oil has to be smoking. If it doesn't sizzle, it isn't biang biang.", zh: "油一定要烧到冒烟，不“滋啦”就不是油泼面。" },
+    related: ["olej-biang-biang", "ocet-shanxi", "pieprz-syczuanski"],
+  },
+  {
+    id: "zestaw-biang-biang", cat: "kit", emoji: "🍜", bg: "#f2b632", zh: "古斯塔夫油泼面套装", heat: 3, price: 64.9, score: 10, tag: "new", origin: "西安 Xi'an → Wrocław",
+    name: { pl: "Zestaw z odcinka „Biang biang”", en: "\"Biang biang\" episode kit", zh: "“油泼面”同款套装" },
+    sub: { pl: "Olej chili od Gustawa + ocet z Shanxi + przyprawy", en: "Gustaw's chili oil + Shanxi vinegar + spice mix", zh: "古斯塔夫油泼辣子 + 山西老陈醋 + 调料" },
+    desc: { pl: "Wszystko, czego potrzebujesz, żeby zrobić biang biang jak w filmie. Mąkę i wodę masz w domu.", en: "Everything you need to make biang biang like in the video. You already have the flour and water at home.", zh: "做视频同款油泼面所需的一切。面粉和水家里就有。" },
+    tip: { pl: "Ciasto rozciągaj, uderzając nim o blat. Stąd nazwa „biang”!", en: "Stretch the dough by slapping it on the counter. That's where the name \"biang\" comes from!", zh: "拉面时往案板上一摔，“biang”的名字就是这么来的！" },
+    related: ["olej-biang-biang", "ocet-shanxi", "przyprawy-biang-biang"],
+  },
   {
     id: "baza-mala", cat: "base", emoji: "🍲", bg: "#f7d4c8", zh: "牛油麻辣火锅底料", heat: 5, price: 34.9, score: 9.6, tag: "hot", origin: "重庆 Chongqing",
     name: { pl: "Baza mala na łoju wołowym", en: "Beef-tallow mala hot pot base", zh: "牛油麻辣火锅底料" },

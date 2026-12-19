@@ -2,6 +2,7 @@ import type { Product } from "@/data/products";
 import { href, money, useT, type Locale } from "@/i18n";
 import Chili from "./Chili";
 import AddToCart from "./islands/AddToCart";
+import { tagBadge } from "./tag";
 
 export default function ProductCard({ p, lang }: { p: Product; lang: Locale }) {
   const t = useT(lang);
@@ -10,8 +11,8 @@ export default function ProductCard({ p, lang }: { p: Product; lang: Locale }) {
       <a href={href(lang, `produkt/${p.id}`)} className="absolute inset-0 z-0" aria-label={p.name[lang]} />
       <div className="relative grid aspect-[4/3] place-items-center text-7xl" style={{ background: p.bg }}>
         {p.tag && (
-          <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide ${p.tag === "hot" ? "bg-red text-white" : "bg-gold text-ink"}`}>
-            {p.tag === "hot" ? "🔥 HIT" : "★ TOP"}
+          <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide ${tagBadge(p.tag, t).cls}`}>
+            {tagBadge(p.tag, t).label}
           </span>
         )}
         <span className="transition group-hover:scale-110 group-hover:-rotate-6">{p.emoji}</span>
