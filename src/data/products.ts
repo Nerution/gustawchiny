@@ -50,7 +50,7 @@ export const products: Product[] = [
     id: "zestaw-biang-biang", cat: "kit", emoji: "🍜", bg: "#f2b632", zh: "古斯塔夫油泼面套装", heat: 3, price: 64.9, score: 10, tag: "new", origin: "西安 Xi'an → Wrocław",
     name: { pl: "Zestaw z odcinka „Biang biang”", en: "\"Biang biang\" episode kit", zh: "“油泼面”同款套装" },
     sub: { pl: "Olej chili od Gustawa + ocet z Shanxi + przyprawy", en: "Gustaw's chili oil + Shanxi vinegar + spice mix", zh: "古斯塔夫油泼辣子 + 山西老陈醋 + 调料" },
-    desc: { pl: "Wszystko, czego potrzebujesz, żeby zrobić biang biang jak w filmie. Mąkę i wodę masz w domu.", en: "Everything you need to make biang biang like in the video. You already have the flour and water at home.", zh: "做视频同款油泼面所需的一切。面粉和水家里就有。" },
+    desc: { pl: "Wszystko, czego potrzebujesz, żeby zrobić biang biang jak w filmie.", en: "Everything you need to make biang biang like in the video.", zh: "做视频同款油泼面所需的一切。" },
     tip: { pl: "Ciasto rozciągaj, uderzając nim o blat. Stąd nazwa „biang”!", en: "Stretch the dough by slapping it on the counter. That's where the name \"biang\" comes from!", zh: "拉面时往案板上一摔，“biang”的名字就是这么来的！" },
     related: ["olej-biang-biang", "ocet-shanxi", "przyprawy-biang-biang"],
   },
